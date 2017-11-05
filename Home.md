@@ -1,5 +1,7 @@
 We're currently working on our docs. We'll be splitting this guide into 3 sections Getting Started, Features, and Cookbook. Cookbook will feature some common use cases and how to handle them. If you have ideas about how to make this guide more flexible drop us a line in our issues. If you'd like to contribute to this guide, feel free to shoot over a pull request.
 
+To see a quick preview of what it looks like to develop with Fervor - checkout out our [Example TodoMVC App](https://github.com/fervorous/fervor-todo-mvc).
+
 ## Philosophy
 
 In order to both get all the latest and greatest features and make coding quick/easy Fervor requires some amount of predictability. By supplying a routing system and predictable Forms we can render and process code server side and client-side. By supplying, migrations, PostgraphQL and auth features we can more easily server side render and we can more easily allow developers to just get up and running quickly. While we have made many of these decisions almost all of them are reversible. We very much like the "batteries included but replaceable" philosophy. Check out the sections on "custom middleware" and "custom configuration" to learn how to replace any Babel or Webpack config.
