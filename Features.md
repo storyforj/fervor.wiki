@@ -1,3 +1,5 @@
+In order to both get all the latest and greatest features and make coding quick/easy Fervor requires some amount of predictability. By supplying a routing system and predictable Forms we can render and process code server side and client-side. By supplying, migrations, PostgraphQL and auth features we can more easily server side render and we can more easily allow developers to just get up and running quickly. While we have made many of these decisions almost all of them are reversible. We very much like the "batteries included but replaceable" philosophy. At the end of this guide we'll describe how you could override almost any of our built in configurations.
+
 * [Routing](#routing)
 * [Components](#components)
 * [Forms](#forms)
@@ -10,6 +12,53 @@
 * [Progressive Web Apps](#progressive-web-apps)
 
 ## Routing
+
+After you create your first app one of the files you'll see is called `urls.js`. This is the central hub of your app. Here's an example file routing file:
+
+```
+import Home from './apps/Home';
+import Login from './apps/Auth/Login';
+import Register from './apps/Auth/Register';
+import ViewPost from './apps/Posts/View';
+import CreatePost from './apps/Posts/Create';
+import UserPosts from './apps/Posts/UserPosts';
+
+export default {
+  '/': Home,
+
+  '/login': Login,
+  '/register': Register,
+
+  '/post/create': ViewPost,
+  '/post/:id': CreatePost,
+  '/users/:id/posts': UserPosts,
+  '/users/:id/posts/:tags': UserPosts,
+};
+
+```
+
+When you visit any of these paths from a browser, the server will deliver the HTML described by the component specified. Once the page starts loading, the user will completely see the HTML loaded, and the corresponding JavaScript is loaded asynchronously shortly after (with no visible disruption to the user). 
+
+> Important - Fervor employs a feature known as "Code Splitting". In order to achieve this all imports listed in `urls.js` this file will be loaded lazily. It is recommended that you only include files from your "Apps" or "Components" folder.
+
+### Links
+
+It is important to mention that to link from one page to another you should use the 'Link' component. This takes advantage of client side routing (if JS is enabled for this users's browser). This component also falls back to server-side routing when JS is off. 
+
+Here's an example:
+
+```
+import { Link, React } from 'fervor/lib';
+
+export default () => (
+  <div>
+    <Link to='/login'>Login</Link>
+    <Link to='/register'>Register</Link>
+  </div>
+);
+```
+
+After a user clicks on a Link, Fervor will lazy load the bundle of JS required, then make any GraphQL requests required to load the page. This should result in the quickest possible load time for the next page. If a user clicks on a Link that they've previously loaded, the JS will be pre-cached and the only thing requested will be the GraphQL.
 
 ## Components
 
