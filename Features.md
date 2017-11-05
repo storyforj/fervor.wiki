@@ -39,7 +39,7 @@ export default {
 
 When you visit any of these paths from a browser, the server will deliver the HTML described by the component specified. Once the page starts loading, the user will completely see the HTML loaded, and the corresponding JavaScript is loaded asynchronously shortly after (with no visible disruption to the user). 
 
-> Important - Fervor employs a feature known as "Code Splitting". In order to achieve this all imports listed in `urls.js` this file will be loaded lazily. It is recommended that you only include files from your "Apps" or "Components" folder.
+> Important - Fervor employs a feature known as "Code Splitting". In order to achieve this all imports listed in `urls.js` this file will be loaded lazily. It is recommended that you only include files from your "apps" or "components" folder.
 
 ### Links
 
@@ -60,7 +60,26 @@ export default () => (
 
 After a user clicks on a Link, Fervor will lazy load the bundle of JS required, then make any GraphQL requests required to load the page. This should result in the quickest possible load time for the next page. If a user clicks on a Link that they've previously loaded, the JS will be pre-cached and the only thing requested will be the GraphQL.
 
-## Components
+## Apps/Components
+
+2 of the folders included when you use `fervor create` are apps and components. Both of these folders store React components. Components is used as a place to define shared components (across your apps), and Apps is used to house your Apps specific code. The Fervor way is to store any components that you think will be "uncommon" in the apps folder.
+
+Fervor also includes a few helper components that you should take advantage of.
+
+### Document
+
+The document component, helps you change the title of the page. Here's an example:
+
+```
+import { Document, React, PropTypes } from 'fervor/lib';
+
+const Template = ({ children, title }) => (
+  <Document title={title}>
+    { children }
+  </Document>
+```
+
+The above shows off a common component called "Template". Template is the kind of component you'd store in the `components` folder. Our Template component, uses "Document" to change the title. We often would wrap this around all the code in our apps.
 
 ## Forms
 
