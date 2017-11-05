@@ -221,6 +221,27 @@ const CreatePost = () => (
 
 > IMPORTANT - if `onSuccess` is defined, `redirectTo` is disabled. Take a look at the section on [Manual Redirection](#manual-redirection) in order to perform a redirect after you handle a successful form submit.
 
+### refetchQueries
+
+When you have a form that doesn't change pages you may often want to use `refetchQueries`. It works by letting you specify another query that should get updated. 
+
+The following snippet is from the [todo-mvc example](https://github.com/fervorous/fervor-todo-mvc/blob/master/src/apps/TodoMVC/CreateTodo.js)
+
+```
+<Form
+  mutation={createGoal}
+  onKeyPress={this.onKeyPress}
+  refetchQueries={[{ query: allGoals }]}
+>
+  <input
+    name="create[goal][name]"
+    className={styles.newTodo}
+    placeholder="What needs to be done?"
+    autoFocus=""
+  />
+</Form>
+```
+
 ## Styling
 
 Fervor uses [.scss](http://sass-lang.com/) for styling. You can include sass files in any component, and Fervor will figure out how to merge and namespace everything for you.
