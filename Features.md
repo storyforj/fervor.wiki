@@ -8,6 +8,7 @@ In order to both get all the latest and greatest features and make coding quick/
 * [Migrations](#migrations)
 * [Auth](#auth)
 * [GraphQL](#graphql)
+* [Environment Variables](#environment-variables)
 * [Custom Middleware](#custom-middleware)
 * [Custom Configuration](#custom-configuration)
 * [Progressive Web Apps](#progressive-web-apps)
@@ -438,6 +439,12 @@ The resolve function gets called when a valid mutation named sendInvitation is r
 > For now, we are unable to access the `authJWT` from here. Postgraphile is working on fixing this. So we recommend either passing authJWT directly into the mutation variables OR creating the function in a migration.
 
 For some other simple examples of extending the graphql schema, check out our [todomvc example](https://github.com/fervorous/fervor-todo-mvc/blob/master/src/graph/index.js)
+
+## Environment Variables
+
+It is really easy to stash environment variables under the `.env` file located at the root of your app. All environment variables specified here will get loaded as soon as the app starts. If any variables are specified in your terminal will override these variables; therefore, this .env file is primarily useful for developer environments. Feel free to check this in, with the assumption that your production/staging environments will likely have variables loaded in terminal in some other way.
+
+> Important - you won't be able to access these variables in your `apps` or `components` folders without a custom Webpack config.
 
 ## Custom Middleware
 
