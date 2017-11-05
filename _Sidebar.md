@@ -2,7 +2,7 @@
 
 [Getting Started](https://github.com/fervorous/fervor/wiki/Getting-Started)  
 
-[Features](https://github.com/fervorous/fervor/wiki/Features)
+Features
 
 * [Routing](https://github.com/fervorous/fervor/wiki/Routing)
 * [Apps & Components](https://github.com/fervorous/fervor/wiki/Apps-&-Components)
@@ -17,3 +17,7 @@
 * [Custom Middleware](https://github.com/fervorous/fervor/wiki/Custom-Middleware)
 * [Custom Configuration](https://github.com/fervorous/fervor/wiki/Custom-Configuration)
 * [Progressive Web Apps](https://github.com/fervorous/fervor/wiki/Progressive-Web-Apps)
+
+Cookbook
+
+* [Heroku](https://github.com/fervorous/fervor/wiki/Heroku)
