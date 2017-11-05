@@ -152,6 +152,7 @@ The above shows off a common component called "Template". Template is the kind o
 
 Forms in Fervor serve as a shortcut for common operations. Here's an example of one:
 
+```
 import { React, PropTypes, Form, gql, graphql, compose } from 'fervor/lib';
 
 const createPost = gql`
