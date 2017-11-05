@@ -106,7 +106,26 @@ export default compose(graphql(getPost, {
 
 ### Manual Redirection
 
-In order to redirect a user manually you'll want to take advantage of our
+In order to redirect a user manually you'll want to take advantage of our historyActions. Here's a quick example:
+
+```
+import { React, historyActions, connect} from 'fervor/lib';
+
+const GotoExample = () => (
+  <Button onClick={() => props.pushHistory('/') }>Go Home</Button>
+);
+
+export default connect(
+  (state) => ({
+    location: state.router.location,
+  }),
+  (dispatch) => ({
+    pushHistory: (pathname) => dispatch(historyActions.push(pathname)),
+  }),
+)(Login);
+```
+
+What we're doing here is hooking the "push" historyAction into the app component using "connect". connect is used to update the internal state of the app. There are many components and tools that do this automatically under the hood like "Link" and "Form". Also, many of the graphql connection mechanisms automatically do this as well. More on this later!
 
 ## Apps/Components
 
