@@ -1,0 +1,3 @@
+It is really easy to stash environment variables under the `.env` file located at the root of your app. All environment variables specified here will get loaded as soon as the app starts. If any variables are specified in your terminal will override these variables; therefore, this .env file is primarily useful for developer environments. Feel free to check this in, with the assumption that your production/staging environments will likely have variables loaded in terminal in some other way.
+
+> Important - you won't be able to access these variables in your `apps` or `components` folders without a custom Webpack config.
