@@ -8,6 +8,7 @@ In order to both get all the latest and greatest features and make coding quick/
 * [Migrations](#migrations)
 * [Auth](#auth)
 * [GraphQL](#graphql)
+* [Local State](#local-state)
 * [Environment Variables](#environment-variables)
 * [Custom Middleware](#custom-middleware)
 * [Custom Configuration](#custom-configuration)
@@ -124,7 +125,7 @@ export default connect(
   (dispatch) => ({
     pushHistory: (pathname) => dispatch(historyActions.push(pathname)),
   }),
-)(Login);
+)(GotoExample);
 ```
 
 What we're doing here is hooking the "push" historyAction into the app component using "connect". connect is used to update the internal state of the app. There are many components and tools that do this automatically under the hood like "Link" and "Form". Also, many of the graphql connection mechanisms automatically do this as well. More on this later!
@@ -439,6 +440,31 @@ The resolve function gets called when a valid mutation named sendInvitation is r
 > For now, we are unable to access the `authJWT` from here. Postgraphile is working on fixing this. So we recommend either passing authJWT directly into the mutation variables OR creating the function in a migration.
 
 For some other simple examples of extending the graphql schema, check out our [todomvc example](https://github.com/fervorous/fervor-todo-mvc/blob/master/src/graph/index.js)
+
+## Local State
+
+Fervor uses [Redux](http://redux.js.org/) to handle local state. The Fervor way is to try to minimize needing to think about state management. The Form helper and routing systems mixed with some auth helpers should account for many cases. Local React state is also usually the right choice. Sometimes, however, it is useful to have state that is tracked at the top level of your app and shared either across pages or components. 
+
+Here's how you could hook into Redux for this purpose:
+
+```
+import { React, historyActions, compose, connect } from 'fervor/lib';
+
+const ExampleComponent = () => (...);
+
+// compose comes from apollo
+export default compose(
+  // comes from react-redux
+  connect(
+    (state) => ({ location: state.router.location }),
+    (dispatch) => ({ pushHistory: (pathname) => dispatch(historyActions.push(pathname)), }),
+  ),
+  // graphql comes from apollo
+  graphql(someQuery, { ... })
+)(ExampleComponent);
+```
+
+> Note - right now, it is not possible to add a new reducer, it'd be really easy to add this functionality though. I just haven't needed it yet.
 
 ## Environment Variables
 
