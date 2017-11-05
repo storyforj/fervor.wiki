@@ -1,0 +1,1 @@
+By default, much work has been done on Fervor in order to make it "Progressive Web App" ready. Much of these optimizations are made around performance. Fervor apps automatically come with a manifest file (src/config/appmanifest.json). We recommend modifying everything within that file for your own app. The icons specified can be stored under the `/assets` folder.
