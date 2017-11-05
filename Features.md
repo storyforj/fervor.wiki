@@ -60,6 +60,54 @@ export default () => (
 
 After a user clicks on a Link, Fervor will lazy load the bundle of JS required, then make any GraphQL requests required to load the page. This should result in the quickest possible load time for the next page. If a user clicks on a Link that they've previously loaded, the JS will be pre-cached and the only thing requested will be the GraphQL.
 
+### URL Params
+
+Sometimes your apps will need parameters from your URL. These params are always passed in as parameters to your App component. You can access these parameters by accessing `props.match` from an App component. You could also use this `match` prop when you use graphql. Here's a full example:
+
+```
+// urls.js
+import PostView from './apps/Posts/View';
+
+export default {
+  '/post/:postId': PostView,
+}
+```
+
+```
+// apps/Posts/View
+import { React, PropTypes, graphql, compose, Link } from 'fervor/lib';
+
+const getPost = gql`
+  query PostById($id: Int!) {
+    groupById(id: $id) {
+      title
+      body
+    }
+  }
+`;
+
+const Post = ({ match, data }) => (
+  <div>
+    <header>
+      <Link to={`/posts/${match.params.postId}`}>{data.title}</Link>
+    </header>
+    <article>{data.body}</article>
+  </div>
+);
+
+export default compose(graphql(getPost, {
+  options: ({ match: { params } }) => ({
+    variables: {
+      id: params.postId,
+    },
+  }),
+}))(Group);
+```
+
+### Manual Redirection
+
+In order to redirect a user manually you'll want to take advantage of our
+
 ## Apps/Components
 
 2 of the folders included when you use `fervor create` are apps and components. Both of these folders store React components. Components is used as a place to define shared components (across your apps), and Apps is used to house your Apps specific code. The Fervor way is to store any components that you think will be "uncommon" in the apps folder.
