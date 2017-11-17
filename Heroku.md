@@ -7,4 +7,4 @@ In short, you mainly need to do the following:
 3. Make sure your start script reads `"start": "fervor start",`
 4. Make sure DATABASE_URL is defined in heroku
 
-> IMPORTANT: Roles/Permissions require a paid instance of Heroku. In addition, the paid version of Heroku **requires** SSL. To connect to a DB using SSL with Fervor add `DATABASE_USE_SSL=true` to your `.env` file.
+> IMPORTANT: Roles/Permissions require a paid instance of Heroku. In addition, the paid version of Heroku **requires** SSL. To connect to a DB using SSL with Fervor set `DATABASE_USE_SSL` to `true` in your Heroku environment variables.
