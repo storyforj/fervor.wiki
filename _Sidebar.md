@@ -21,3 +21,4 @@ Features
 Cookbook
 
 * [Heroku](https://github.com/fervorous/fervor/wiki/Heroku)
+* [MaterialUI](https://github.com/fervorous/fervor/wiki/MaterialUI)
