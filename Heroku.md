@@ -7,4 +7,4 @@ In short, you mainly need to do the following:
 3. Make sure your start script reads `"start": "fervor start",`
 4. Make sure DATABASE_URL is defined in heroku
 
-> IMPORTANT: Roles/Permissions require a paid instance of Heroku. In addition, the paid version of Heroku **requires** SSL. To connect to a DB using SSL with Fervor set `DATABASE_USE_SSL` to `true` in your Heroku environment variables.
+> IMPORTANT: Roles/Permissions/Policies will not work using Heroku's built in postgres. To use those features you must connect to an AWS RDS Postgres instance (or another Postgres provider). In addition, the paid version of Heroku **requires** SSL. To connect to a DB using SSL with Fervor set `DATABASE_USE_SSL` to `true` in your Heroku environment variables.
