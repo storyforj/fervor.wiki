@@ -11,7 +11,7 @@ In short, you mainly need to do the following:
 
 # RDS
 
-I believe RDS is particularly useful to leverage some features. You should mainly follow this article - https://devcenter.heroku.com/articles/amazon-rds when trying to set it up. 
+I believe RDS is particularly useful to leverage some features. You should mainly follow this article - https://devcenter.heroku.com/articles/amazon-rds when trying to set it up. I also found this stackoverflow article helpful for the RDS side - https://stackoverflow.com/questions/35247347/point-heroku-application-to-aws-rds-database
 
 Essentially: You must deploy a cert file, and include the location of the cert as a query param of the DATABASE_URL. I'd recommend configuring that in Heroku's secrets management system. Your database URL will look something like - `postgresql://username:password@aws-endpoint.com:5432/database?sslmode=verify-full&sslrootcert=config/rds-combined-ca-bundle.pem`.
 
