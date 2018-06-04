@@ -16,7 +16,7 @@ const Template = ({ children, title }) => (
       <script src="...." />
     </Meta>
     { children }
-  <React.Fragment>
+  </React.Fragment>
 ```
 
 The above shows off a common component called "Template". Template is the kind of component you'd store in the `components` folder. Our Template component, uses "Meta" to change the title. For more information on how to use "Meta" checkout the Helmet component from https://github.com/nfl/react-helmet. We renamed it in Fervor in case we ever decide to replace it.
