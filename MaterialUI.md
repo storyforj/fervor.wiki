@@ -125,8 +125,8 @@ const Template = ({ children, classes, title }) => (
     <Meta>
       <title>{title}</title>
       <style>{ `html, body { margin: 0; padding: 0; } `}</style>
-      <CssBaseline />
     </Meta>
+    <CssBaseline />
     <div className={classes.root}>
       <AppBar position="static">
         <Toolbar>
