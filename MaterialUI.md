@@ -1,4 +1,4 @@
-First, make sure to install material-ui@next (material-ui greater than 1.0), in order to support server side rendering properly. The full dependency list looks like `yarn add react-jss jss jss-preset-default material-ui@next material-ui-icons@next`
+First, make sure to install @material-ui/core. The full dependency list looks like `yarn add react-jss jss jss-preset-default @material-ui/core @material-ui/icons`
 
 Copy paste the following code into `src/config/rendering.js` into your fervor project:
 
@@ -8,8 +8,8 @@ import JssProvider from 'react-jss/lib/JssProvider';
 import { SheetsRegistry } from 'react-jss/lib/jss';
 import { create } from 'jss';
 import preset from 'jss-preset-default';
-import { MuiThemeProvider, createMuiTheme } from 'material-ui/styles';
-import createGenerateClassName from 'material-ui/styles/createGenerateClassName';
+import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles';
+import createGenerateClassName from '@material-ui/core/styles/createGenerateClassName';
 
 const theme = createMuiTheme();
 
@@ -98,15 +98,14 @@ export default {
 Here's an example template component that leverages the Material UI AppBar:
 
 ```
-import { Document, React, PropTypes } from 'fervor/lib';
-import { withStyles } from 'material-ui/styles';
-import AppBar from 'material-ui/AppBar';
-import Toolbar from 'material-ui/Toolbar';
-import Typography from 'material-ui/Typography';
-import IconButton from 'material-ui/IconButton';
-import MenuIcon from 'material-ui-icons/Menu';
-
-import './template.scss';
+import { Meta, React, PropTypes } from 'fervor/lib';
+import { withStyles } from '@material-ui/core/styles';
+import AppBar from '@material-ui/core/AppBar';
+import CssBaseline from '@material-ui/core/CssBaseline';
+import Toolbar from '@material-ui/core/Toolbar';
+import Typography from '@material-ui/core/Typography';
+import IconButton from '@material-ui/core/IconButton';
+import MenuIcon from '@material-ui/icons/Menu';
 
 const styles = {
   root: {
@@ -121,9 +120,13 @@ const styles = {
   },
 };
 
-
 const Template = ({ children, classes, title }) => (
-  <Document title={title}>
+  <React.Fragment>
+    <Meta>
+      <title>{title}</title>
+      <style>{ `html, body { margin: 0; padding: 0; } `}</style>
+      <CssBaseline />
+    </Meta>
     <div className={classes.root}>
       <AppBar position="static">
         <Toolbar>
@@ -131,7 +134,7 @@ const Template = ({ children, classes, title }) => (
             <MenuIcon />
           </IconButton>
           <Typography type="title" color="inherit" className={classes.flex}>
-            Title
+            {title}
           </Typography>
         </Toolbar>
       </AppBar>
@@ -139,7 +142,7 @@ const Template = ({ children, classes, title }) => (
         {children}
       </div>
     </div>
-  </Document>
+  </React.Fragment>
 );
 
 Template.propTypes = {
@@ -149,18 +152,4 @@ Template.propTypes = {
 };
 
 export default withStyles(styles)(Template);
-```
-
-template.scss just contains some useful globals. It looks like this:
-
-```
-* {
-  font-family: 'Roboto', sans-serif;
-}
-
-html, body {
-  margin: 0;
-  padding: 0;
-}
-
 ```
