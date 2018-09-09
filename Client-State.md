@@ -94,6 +94,14 @@ export default () => (
 
 > These docs are pretty basic right now. Open issues, ask us questions. Join our gitter community. This is a pretty new feature!
 
+## Why Apollo Link State
+
+A big, problem when you have client state and server db state is that the source of truth goes missing. In addition, the merging of data is repetitive and painful. We went with Apollo link state because not needing to manage 2 data separate sources "graphql and redux" concurrently is really useful. In addition, the `@client` directives make it really clear where the data is coming from and where it is going. 
+
+> There are other reasons - find me (@parris) in SF - let's grab some beers and I'll tell you some horror stories
+
+## A little bit of Redux (for now)
+
 Currently (temporarily), we also use Redux in a single spot when it comes to redirecting users from one page to another:
 
 ```
