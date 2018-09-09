@@ -12,7 +12,7 @@ Features
 * [Migrations](https://github.com/fervorous/fervor/wiki/Migrations)
 * [Auth](https://github.com/fervorous/fervor/wiki/Auth)
 * [GraphQL](https://github.com/fervorous/fervor/wiki/GraphQL)
-* [Local State](https://github.com/fervorous/fervor/wiki/Local-State)
+* [Client State](https://github.com/fervorous/fervor/wiki/Client-State)
 * [Environment Variables](https://github.com/fervorous/fervor/wiki/Environment-Variables)
 * [Custom Middleware](https://github.com/fervorous/fervor/wiki/Custom-Middleware)
 * [Custom Configuration](https://github.com/fervorous/fervor/wiki/Custom-Configuration)
