@@ -17,6 +17,7 @@ Features
 * [Custom Middleware](https://github.com/fervorous/fervor/wiki/Custom-Middleware)
 * [Custom Configuration](https://github.com/fervorous/fervor/wiki/Custom-Configuration)
 * [Progressive Web Apps](https://github.com/fervorous/fervor/wiki/Progressive-Web-Apps)
+* [Unit Testing w/ Jest](https://github.com/fervorous/fervor/wiki/Unit-Testing-w-Jest)
 
 Cookbook
 
