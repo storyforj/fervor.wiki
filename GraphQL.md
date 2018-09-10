@@ -1,3 +1,9 @@
+# Quick Update
+
+The old docs section of this guide is still valid, but needs an update. Namely to account for new features in postgraphile around [extending the schema](https://www.graphile.org/postgraphile/extending/).
+
+# Extending the Schema (the older way)
+
 As mentioned previously we rely on [Postgraphile](https://www.graphile.org/postgraphile) to handle much of our GraphQL integration. This means that as you create migrations your GraphQL schema is auto-generated. Another resource to look at is [Apollo](https://www.apollographql.com/docs/react/), which we have built many of our systems on top of as well. In this section, we plan to talk about how to extend graphql. Sometimes you may want to hide certain fields, add extra fields, or add queries/mutations that don't make sense to add into postgres directly.
 
 One common case is when you don't want to fully expose all your database columns to some end users. In that case you can modify the `graph/index.js` file like so:
