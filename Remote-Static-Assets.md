@@ -64,6 +64,17 @@ export default async ({ app, options }) => {
     router.get('/remote-static/*', async (ctx) => {
       const path = ctx.path.replace('/remote-static/', '');
       const body = await getBuildFiles(`${process.env.STATIC_ASSET_S3_URL}${process.env.STATIC_ASSET_S3_BUCKET}/${path}`);
+
+      if (ctx.path.endsWith('.css')) {
+        ctx.response.type = 'text/css';
+      }
+      if (ctx.path.endsWith('.js')) {
+        ctx.response.type = 'application/javascript';
+      }
+      if (ctx.path.endsWith('.json')) {
+        ctx.response.type = 'application/json';
+      }
+
       ctx.response.body = body;
     });
   }
@@ -71,4 +82,4 @@ export default async ({ app, options }) => {
 };
 ```
 
-The custom middleware in fervor gets passed an "app" object. Under the hood this is just koa. What we're doing here, is in production only we're adding a "remote-static" end point. Whenever that end point is called we make a request to our remote files.
+The custom middleware in fervor gets passed an "app" object. Under the hood this is just koa. What we're doing here, is in production only we're adding a "remote-static" end point. Whenever that end point is called we make a request to our remote files. By default koa sets the content-type of strings to 'text/plain'. As a result, CSS files (and eventually JS files) would not load properly in production without explicitly setting the content type.
