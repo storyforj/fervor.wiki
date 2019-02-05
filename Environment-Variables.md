@@ -5,6 +5,7 @@ It is really easy to stash environment variables under the `.env` file located a
 Here's an example webpack config that will pull selected environment variables into your client code:
 
 ```
+// add the following to src/config/webpack
 import webpack from 'webpack';
 
 export default (config) => {
