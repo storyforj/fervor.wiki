@@ -1,30 +1,33 @@
 After you create your first app one of the files you'll see is called `urls.js`. This is the central hub of your app. Here's an example file routing file:
 
 ```
-import Home from './apps/Home';
-import Login from './apps/Auth/Login';
-import Register from './apps/Auth/Register';
-import ViewPost from './apps/Posts/View';
-import CreatePost from './apps/Posts/Create';
-import UserPosts from './apps/Posts/UserPosts';
+import Loading from './apps/Loading';
+import E404 from './apps/E404';
+import E500 from './apps/E500';
 
 export default {
-  '/': Home,
+  'loading': Loading,
+  'e404': E404,
+  'e500': E500,
 
-  '/login': Login,
-  '/register': Register,
+  '/': () => import('./apps/Home'),
 
-  '/post/create': ViewPost,
-  '/post/:id': CreatePost,
-  '/users/:id/posts': UserPosts,
-  '/users/:id/posts/:tags': UserPosts,
+  '/login':() => import('./apps/Auth/Login'),
+  '/register': () => import('./apps/Auth/Register'),
+
+  '/post/create': () => import('./apps/Posts/View'),
+  '/post/:id': () => import('./apps/Posts/Create'),
+  '/users/:id/posts': () => import('./apps/Posts/UserPosts'),
+  '/users/:id/posts/:tags': () => import('./apps/Posts/UserPosts'),
 };
 
 ```
 
-When you visit any of these paths from a browser, the server will deliver the HTML described by the component specified. Once the page starts loading, the user will completely see the HTML loaded, and the corresponding JavaScript is loaded asynchronously shortly after (with no visible disruption to the user). 
+When you visit any of these paths from a browser, the server will deliver the HTML described by the component specified. Once the page starts loading, the user will see the HTML loaded, and the corresponding JavaScript is loaded asynchronously shortly after (with no visible disruption to the user). 
 
-> Important - Fervor employs a feature known as "Code Splitting". In order to achieve this all imports listed in `urls.js` this file will be loaded lazily. It is recommended that you only include files from your "apps" or "components" folder.
+> Important - Fervor employs a feature known as "Code Splitting". In order to take advantage you should define your routes like so `() => import('./apps/xyz')`. It is recommended that you only include files from your "apps" or "components" folder. You can use the same dynamic import functionality anywhere in your application.
+
+Loading and error page components can also be defined here. If they are not defined a default will be provided by Fervor. They are bundled with the base of the app, so that they are easily available at all times.
 
 ### Links
 
@@ -51,10 +54,8 @@ Sometimes your apps will need parameters from your URL. These params are always 
 
 ```
 // urls.js
-import PostView from './apps/Posts/View';
-
 export default {
-  '/post/:postId': PostView,
+  '/post/:postId': () => import('./apps/Posts/View'),
 }
 ```
 
