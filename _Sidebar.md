@@ -22,6 +22,7 @@ Features
 Cookbook
 
 * [Backend Workflows](https://github.com/storyforj/fervor/wiki/Backend-Development-Workflows:-Hot-Reloading,-Backend-Only-Server,-and-more)
+* [Dynamic Routing](https://github.com/storyforj/fervor/wiki/Dynamic-Routing)
 * [Heroku](https://github.com/fervorous/fervor/wiki/Heroku)
 * [MaterialUI](https://github.com/fervorous/fervor/wiki/MaterialUI)
 * [Remote Static Assets](https://github.com/storyforj/fervor/wiki/Remote-Static-Assets)
