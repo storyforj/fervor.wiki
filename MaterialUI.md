@@ -1,4 +1,4 @@
-First, make sure to install @material-ui/core. The full dependency list looks like `yarn add react-jss jss jss-preset-default @material-ui/core @material-ui/icons`
+First, make sure to install @material-ui/core. The full dependency list looks like `yarn add react-jss@^8.1.0 jss @material-ui/core @material-ui/icons`
 
 Copy paste the following code into `src/config/rendering.js` into your fervor project:
 
@@ -7,30 +7,32 @@ import { React, PropTypes } from 'fervor/lib';
 import JssProvider from 'react-jss/lib/JssProvider';
 import { SheetsRegistry } from 'react-jss/lib/jss';
 import { create } from 'jss';
-import preset from 'jss-preset-default';
-import { MuiThemeProvider, createMuiTheme } from '@material-ui/core/styles';
-import createGenerateClassName from '@material-ui/core/styles/createGenerateClassName';
+import { MuiThemeProvider, createMuiTheme, createGenerateClassName, jssPreset } from '@material-ui/core/styles';
 
 const theme = createMuiTheme();
 
+// gets called once per request
 function getAppOptions() {
-  const jss = create(preset());
+  const jss = create({
+    ...jssPreset(),
+  });
   jss.options.createGenerateClassName = createGenerateClassName;
   const sheetsRegistry = new SheetsRegistry();
+  const sheetsManager = new Map();
 
   return {
     theme,
     jss,
     sheetsRegistry,
+    sheetsManager,
   };
 }
 
-const ServerApp = ({ children, options }) => {
-  const { sheetsRegistry, jss } = options;
-  const t = options.theme;
+const ServerApp = ({ children, options, disableStylesGeneration }) => {
+  const { sheetsRegistry, jss, sheetsManager, generateClassName } = options;
   return (
-    <JssProvider registry={sheetsRegistry} jss={jss}>
-      <MuiThemeProvider theme={t} sheetsManager={new Map()}>
+    <JssProvider jss={jss} registry={sheetsRegistry}>
+      <MuiThemeProvider theme={options.theme} sheetsManager={sheetsManager} disableStylesGeneration={disableStylesGeneration}>
         {children}
       </MuiThemeProvider>
     </JssProvider>
@@ -74,15 +76,31 @@ SSRCleanup.propTypes = {
   children: PropTypes.node.isRequired,
 };
 
-const ClientApp = ({ children }) => (
-  <MuiThemeProvider theme={theme}>
-    <SSRCleanup>{children}</SSRCleanup>
-  </MuiThemeProvider>
+// gets called once per page load
+function getClientAppOptions() {
+  const jss = create({
+    ...jssPreset(),
+  });
+  jss.options.createGenerateClassName = createGenerateClassName;
+  return {
+    theme,
+    jss,
+    generateClassName: createGenerateClassName({ }),
+    sheetsManager: new Map(),
+  };
+}
+
+const ClientApp = ({ appOptions, children }) => (
+  <JssProvider jss={appOptions.jss}>
+    <MuiThemeProvider theme={appOptions.theme} sheetsManager={appOptions.sheetsManager}>
+      <SSRCleanup>{children}</SSRCleanup>
+    </MuiThemeProvider>
+  </JssProvider>
 );
 ClientApp.propTypes = {
+  appOptions: PropTypes.object.isRequired,
   children: PropTypes.node.isRequired,
 };
-
 export default {
   server: {
     getAdditionalDocumentContent,
@@ -90,6 +108,7 @@ export default {
     App: ServerApp,
   },
   client: {
+    getAppOptions: getClientAppOptions,
     App: ClientApp,
   },
 };
