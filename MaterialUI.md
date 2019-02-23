@@ -29,7 +29,7 @@ function getAppOptions() {
 }
 
 const ServerApp = ({ children, options, disableStylesGeneration }) => {
-  const { sheetsRegistry, jss, sheetsManager, generateClassName } = options;
+  const { sheetsRegistry, jss, sheetsManager } = options;
   return (
     <JssProvider jss={jss} registry={sheetsRegistry}>
       <MuiThemeProvider theme={options.theme} sheetsManager={sheetsManager} disableStylesGeneration={disableStylesGeneration}>
