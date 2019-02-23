@@ -39,6 +39,7 @@ const ServerApp = ({ children, options, disableStylesGeneration }) => {
   );
 };
 ServerApp.propTypes = {
+  disableStylesGeneration: PropTypes.bool.isRequired,
   children: PropTypes.node.isRequired,
   options: PropTypes.object.isRequired,
 };
