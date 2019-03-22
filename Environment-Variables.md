@@ -1,4 +1,8 @@
-It is really easy to stash environment variables under the `.env` file located at the root of your app. All environment variables specified here will get loaded as soon as the app starts. In addition, if a `.env.personal` file exists, then those variables will also be appended. `.env.personal` should definitely not be checked into source control. If any variables are specified in your terminal will override these variables. Feel free to check this in, with the assumption that your production/staging environments will likely have variables loaded in terminal in some other way.
+It is really easy to stash environment variables under the `.env` file located at the root of your app. All environment variables specified here will get loaded as soon as the app starts. Anything in `.env` should be safe to check-in you likely shouldn't check in any secrets here. 
+
+In addition, if a `.env.personal` file exists, then those variables will also be appended. `.env.personal` should definitely not be checked into source control. 
+
+If variables are specified in your terminal they will override anything in the `.env` files.
 
 > Important - you won't be able to access these variables in your `apps` or `components` folders without a custom Webpack config.
 
